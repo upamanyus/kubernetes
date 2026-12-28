@@ -48,8 +48,8 @@ func checkDownEndpoints(t *testing.T, n int) {
 	time.Sleep(100 * time.Millisecond)
 }
 
-// Passes under -race.
+// One endpoint: passes under -race even with a shared DelayFunc.
 func TestCheckClientOneEndpoint(t *testing.T) { checkDownEndpoints(t, 1) }
 
-// Fails under -race: the endpoints' goroutines share one wait.DelayFunc, whose closure writes its state.
+// Fails under -race if the endpoints' goroutines share one wait.DelayFunc, whose closure writes its state.
 func TestCheckClientThreeEndpoints(t *testing.T) { checkDownEndpoints(t, 3) }
